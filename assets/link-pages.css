@@ -1,0 +1,9 @@
+/* Description: link-pages presentation adapted from SWG v4. */
+.link_holder {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+.link_holder .link_content {
+	margin-top: 0px;
+}

@@ -1,0 +1,56 @@
+/* Description: navigation presentation adapted from SWG v4. */
+h2 {
+	text-align: left;
+	min-width: 100%;
+	display: block;
+	color: #222222;
+	font-family: sans-serif;
+	letter-spacing: -0.075rem;
+	font-size: 1.5em;
+	line-height: 1.0;
+	font-weight: 200;
+}
+.headings_1 {
+	display: none;
+}
+.navlinks {
+	border-color: #125da2;
+	color: #125da2;
+}
+.navlinks:link {
+	text-align: center;
+	text-decoration: none;
+	border-width: 1px;
+	border-style: solid;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	min-width: calc(100% - 10px);
+	max-width: calc(100% - 10px);
+	display: inline-block;
+	background-color: #cfe7fd;
+	color: #125da2;
+	margin-bottom: 5px;
+	border-radius: 5px;
+}
+@media only screen and (orientation: landscape) {
+	.navlinks:link {
+		min-width: unset;
+		padding-left: 10px;
+		padding-right: 10px;
+		margin-bottom: 5px;
+		color: #125da2;
+	}
+}
+.navlinks:visited {
+	text-decoration: none;
+	color: #125da2;
+}
+.navlinks:hover {
+	text-decoration: none;
+	color: #81a4c4;
+	border-color: #81a4c4;
+}
+.navlinks:active {
+	text-decoration: none;
+	color: #125da2;
+}

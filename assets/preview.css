@@ -1,0 +1,46 @@
+/* Description: Upload preview modes and document typography inherit the selected site theme. */
+#preview_modes[hidden], #preview_plain[hidden], #preview_rendered[hidden] { display: none !important; }
+#preview_modes { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 1em 0; }
+#preview_modes button { color: inherit; background: transparent; font: inherit; cursor: pointer; border: 1px solid currentColor; padding: .35em .65em; }
+#preview_modes button[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 -3px currentColor; }
+#preview_modes button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#preview_plain, :is(#preview_rendered,.markdown_result) { box-sizing: border-box; max-width: 100%; overflow: auto; overflow-wrap: anywhere; margin-bottom: 1rem; text-align: left; }
+#preview_plain { white-space: break-spaces; }
+:is(#preview_rendered,.markdown_result) pre { white-space: pre-wrap; tab-size: 4; }
+:is(#preview_rendered,.markdown_result) { line-height: 1.55; padding: 0; border-block: 1px solid var(--rule); }
+:is(#preview_rendered,.markdown_result) img { max-width: 100%; height: auto; }
+:is(#preview_rendered,.markdown_result) :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote,pre,table,hr) { margin: .8em 0; }
+:is(#preview_rendered,.markdown_result) ul, :is(#preview_rendered,.markdown_result) ol { padding-left: 1.8em; }
+:is(#preview_rendered,.markdown_result) ul { list-style: disc; }
+:is(#preview_rendered,.markdown_result) ol { list-style: decimal; }
+:is(#preview_rendered,.markdown_result) li { display: list-item; }
+:is(#preview_rendered,.markdown_result) blockquote, .rml_blockmessage { border-left: .25em solid currentColor; padding-left: 1em; }
+:is(#preview_rendered,.markdown_result) code, :is(#preview_rendered,.markdown_result) pre { font-family: monospace; background: rgba(128,128,128,.14); padding: .15em; }
+:is(#preview_rendered,.markdown_result) pre { padding: .6em; }
+:is(#preview_rendered,.markdown_result) pre code { background: transparent; }
+:is(#preview_rendered,.markdown_result) table { border-collapse: collapse; }
+:is(#preview_rendered,.markdown_result) th, :is(#preview_rendered,.markdown_result) td { padding: .3em .6em; border: 1px solid currentColor; }
+.align_left { text-align:left; }
+.align_center { text-align:center; }
+.align_right { text-align:right; }
+.rml_underline { text-decoration: underline; }
+.rml_item_label, .rml_label_name, .rml_list_label { font-weight: bold; }
+.rml_page_break { break-after: page; border-top: 1px dashed currentColor; }
+.rml_tab { white-space: pre; }
+.rml_tag { display:inline-block; padding: .2em .5em; border:1px solid currentColor; margin: .2em; }
+.rml_special_comment_expired { color: #d23030; }
+.rml_special_comment_issued, .rml_special_comment_renewed { color: #198546; }
+.rml_special_comment_expiring { color: #d57000; }
+.rml_special_comment_preferred { color: #9851ca; }
+
+/* Display each literal example followed by its interpreted contents. */
+body[data-kind="post"] .item_content > blockquote {
+    font-family: monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+    margin: .8rem 0; padding: .8rem 1rem; background: var(--shade);
+}
+#content_section_1_content .item_content .markdown_result { border-block: 0; margin: 0 0 2rem; }
+#content_section_1_content .item_content .markdown_result blockquote { white-space: normal; }
+#content_section_1_content .item_content .markdown_result img { max-width: 5rem; }
+#content_section_1_content .item_content .markdown_result .align_center { text-align: center; }
+#content_section_1_content .item_content .markdown_result .align_right { text-align: right; }
+#content_section_1_content .item_content .markdown_result .align_left { text-align: left; }

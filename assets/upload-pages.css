@@ -1,0 +1,26 @@
+/* Description: upload-pages presentation adapted from SWG v4. */
+.item_previews_image {
+	min-width: 100%;
+	max-width: 100%;
+	padding-bottom: 15px;
+}
+.item_previews_text {
+	background: transparent;
+	padding: 0;
+	margin-bottom: 15px;
+}
+.item_previews_audio {
+	min-width: 100%;
+	max-width: 100%;
+}
+.item_previews_video {
+	min-width: 100%;
+	max-width: 100%;
+}
+.item_download_link_holder {
+	margin-bottom: 15px;
+}
+.item_status_message {
+	margin-bottom: 15px;
+	color: #e10808;
+}

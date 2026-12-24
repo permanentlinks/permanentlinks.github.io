@@ -1,0 +1,144 @@
+/* Description: RML To HTML switch and coordinated SWG day and night modes. */
+.theme_header { padding: 5px 0; background: var(--surface); border: 0; }
+.theme_header_holder { display: flex; min-height: 38px; align-items: center; justify-content: flex-end; }
+.theme_toggle { display: inline-flex; width: 38px; min-width: 38px; height: 38px; min-height: 38px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--nav-border); border-radius: 5px; cursor: pointer; }
+.theme_toggle[data-target-theme="night"] { border-color: #4c6074; background: #202a35; color: #d6ecff; }
+.theme_toggle[data-target-theme="night"]:hover, .theme_toggle[data-target-theme="night"]:focus-visible { border-color: #8eb7df; background: #293746; }
+.theme_toggle[data-target-theme="day"] { border-color: #d6d6d6; background: #ffffff; color: #755f00; }
+.theme_toggle[data-target-theme="day"]:hover, .theme_toggle[data-target-theme="day"]:focus-visible { border-color: #b8b8b8; background: #f7f7f7; }
+.theme_icon { display: none; width: 20px; height: 20px; flex: 0 0 20px; }
+.theme_icon * { vector-effect: non-scaling-stroke; }
+.theme_toggle[data-target-theme="night"] .theme_icon_moon { display: block; }
+.theme_toggle[data-target-theme="day"] .theme_icon_sun { display: block; }
+
+/* ID 1 follows the v4 light design with a coordinated night mode. */
+html[data-theme="day"] {
+    color-scheme: light;
+    --page: #fbfbfb; --surface: #ffffff; --tint: #f4ebf0; --ink: #303037;
+    --link: #0028ff; --line: #d9ced5; --action: #cfe7fd; --action-ink: #125da2;
+    --ok: #146c35; --alert: #ac2735; --quiet: #685d66;
+}
+html[data-theme="night"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #101113; --tint: #1b1c1e; --ink: #f0f0f0;
+    --link: #a8d4ff; --line: #404145; --action: #21242a; --action-ink: #dce8f6;
+    --ok: #8be7aa; --alert: #ffa1a8; --quiet: #c1c2c4;
+}
+/* Use the reference project's separate 90 percent wide switch row. */
+html:not(.mode_ready) .theme_header { display: none; }
+html[data-theme] .theme_header.header_section,
+html[data-theme] .theme_header .header_section_content {
+    min-width: 0; max-width: none; width: 100%; background: var(--surface); border: 0;
+}
+html[data-theme] #header_section_1.theme_header { padding: 5px 0; background: var(--surface); border: 0; }
+html[data-theme] #header_section_1.theme_header #header_section_1_content { background: var(--surface); width: 100%; max-width: none; }
+.theme_header_holder { width: 90%; max-width: 1024px; margin-inline: auto; }
+.theme_toggle { box-sizing: border-box; }
+.theme_toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+html[data-theme], html[data-theme] body, html[data-theme] #content_section_1,
+html[data-theme] #content_section_1_content, html[data-theme] #footer_section_2,
+html[data-theme] #footer_section_3, html[data-theme] #footer_section_2_content,
+html[data-theme] #footer_section_3_content { background: var(--page); color: var(--ink); }
+html[data-theme] :is(#header_section_3,#header_section_3_content,#footer_section_1_content,nav) {
+    color: var(--ink); background: var(--surface); border-color: var(--line);
+}
+html[data-theme] :is(#header_section_4,#footer_section_4,#footer_section_4_content) {
+    color: var(--ink); background: var(--tint); border-color: var(--line);
+}
+html[data-theme] :is(#bio,#bio_name,#navigation_button,.item_entry_name,.item_entry_type_holder,.item_label,.item_content,h1,h2,h3,h4,h5,h6) { color: var(--ink); }
+html[data-theme] :is(.item_entry_date,.comment_1,.comment_2) { color: var(--quiet); }
+html[data-theme] .content_section a:any-link, html[data-theme] .footer_section .footer_section_content a:any-link,
+html[data-theme] #return_link:any-link { color: var(--link); }
+html[data-theme] .footer_section :is(#footer_section_2_content,#footer_section_3_content,#footer_section_4_content) a:any-link { color: var(--link); }
+html[data-theme] .item_entry_name a:any-link { color: var(--ink); }
+html[data-theme] .main :is(input,textarea,select,.query input) {
+    background-color: var(--surface); color: var(--ink); border-color: var(--line); accent-color: var(--link);
+}
+html[data-theme] input::placeholder { color: var(--quiet); }
+html[data-theme] .content_section :is(.navlinks,.prev_next_control_button_link,.item_download_link_holder a):any-link,
+html[data-theme] .content_section .main button:not(#top_button) {
+    color: var(--action-ink); background: var(--action); border-color: var(--action-ink);
+}
+html[data-theme] .content_section .main #preview_modes button[aria-pressed="true"],
+html[data-theme] .content_section :is(.navlinks,.prev_next_control_button_link,.item_download_link_holder a):hover,
+html[data-theme] .content_section .main button:not(#top_button):hover {
+    color: var(--action); background: var(--action-ink);
+}
+html[data-theme] .item_entry_status { background: transparent; }
+html[data-theme] :is(.item_entry_status_exists,.rml_special_comment_issued,.rml_special_comment_renewed) { color: var(--ok); }
+html[data-theme] :is(.item_entry_status_removed,.rml_special_comment_expired) { color: var(--alert); }
+html[data-theme="night"] .rml_special_comment_preferred { color: #e4baff; }
+html[data-theme="night"] .rml_special_comment_expiring { color: #ffbd80; }
+/* Keep the original neutral return control and distinguish browse tabs from actions. */
+html[data-theme="day"] #top_button { background: #383838; color: #ffffff; }
+html[data-theme="night"] #top_button { background: #28292b; color: #ffffff; }
+html[data-theme] #top_button:hover { background: #393a3c; }
+html[data-theme="day"] .main :is(.redirect,.digest,#verify) button:hover,
+html[data-theme="day"] .content_section .main .search_control_button_link:hover { background: #e3f1fe; color: #125da2; }
+/* Keep each label and value at the browser's normal body size, including monospace values. */
+.main :is(dt,dd,th,td,.item_label,.item_value,.dates_holder,.digest,.digest strong,.digest code,.facts code,button,input,select,label,.label_text,.label_value,.rml_label_name,.rml_label_value_text),
+.main .sizes :is(td,th), .main .facts > *, .main .digest code, #verify input, #verify select { font-size: 1rem; }
+.main .facts code, .main .digest code { font-family: "DejaVu Sans Mono",monospace; }
+.main .facts dd, .main .sizes td { overflow-wrap: anywhere; }
+@media (max-width: 410px) {
+    .main .sizes :is(td,th) { padding-inline: .25rem; }
+}
+
+/* Keep the v4 day palette on category tabs and footer links. */
+html[data-theme="day"] .content_section .item_content a:not(.item_download_link_holder a,.item_entry_name a,.item_entry_destination,.browse_control_button_link):hover { color: #8195ff; }
+html[data-theme="day"] .footer_section :is(#footer_section_2_content,#footer_section_3_content) a:any-link { color: #1d3888; }
+html[data-theme="day"] .footer_section :is(#footer_section_2_content,#footer_section_3_content) a:hover { color: #466ad5; }
+html[data-theme="day"] :is(#footer_section_4,#footer_section_4_content) { background: #dfdede; color: #333333; }
+html[data-theme="day"] .footer_section #footer_section_4_content a:any-link { color: #26b392; }
+html[data-theme="day"] .footer_section #footer_section_4_content a:hover { color: #3dd5b1; }
+html[data-theme] .content_section .main .redirect button#cancel_redirect { color: var(--ink); background: rgba(128,128,128,.18); border-color: #838383; }
+html[data-theme] .content_section .main .redirect button#cancel_redirect:hover { background: rgba(128,128,128,.36); color: var(--ink); }
+
+/* Use the v4 link colours on all five tabs, including visited links. */
+html[data-theme="day"] #browse_controls_holder .browse_control_button_link:any-link {
+    background: transparent; color: #d9c6d1; border-color: #eadae3;
+}
+html[data-theme="day"] #browse_controls_holder .browse_control_button_link:is(.browse_control_button_link_current,:hover,:focus-visible) {
+    background: #f4ebf0; color: #d0b4c4; border-color: #d0b4c4;
+}
+html[data-theme="night"] body { --rule: #38393c; --shade: #191a1c; }
+html[data-theme="night"] #footer_section_4, html[data-theme="night"] #footer_section_4_content { background: #222326; }
+html[data-theme="night"] #header_section_4_content { background: transparent; }
+html[data-theme="night"] #browse_controls_holder .browse_control_button_link:any-link { color: #d2d3d5; border-color: #4c4d50; }
+html[data-theme="night"] #browse_controls_holder .browse_control_button_link:is(.browse_control_button_link_current,:hover,:focus-visible) {
+    color: #fafafa; background: #303135; border-color: #8c8e94;
+}
+html[data-theme="night"] .footer_section #footer_section_4_content a:any-link { color: #83e0cd; }
+html[data-theme="night"] .footer_section #footer_section_4_content a:hover { color: #bafff3; }
+html[data-theme="night"] .content_section .item_content a.link_content:hover { color: #d0ecff; }
+html[data-theme="night"] .item_entry_destination:any-link {
+    background: linear-gradient(#292a2d, #17181a 55%, #101113); border-color: #55565a;
+}
+
+/* Match the original v4 navigation in day mode and keep readable night colours. */
+html[data-theme="day"] #return_menu #return_link:any-link { color: #000; }
+html[data-theme="day"] #return_menu #return_link:hover { color: #111; }
+html[data-theme="night"] #return_menu #return_link:any-link { color: var(--ink); }
+html[data-theme="day"] .menu a.navlinks:hover,
+html[data-theme="day"] .menu a.navlinks:focus-visible {
+    color: #81a4c4; border-color: #81a4c4; background: #cfe7fd;
+}
+html[data-theme="night"] .menu a.navlinks:hover { color: #fff; border-color: #99bce1; background: #14335a; }
+html[data-theme] .main .item_entry_name a:any-link { color: var(--ink); font-weight: bold; }
+html[data-theme="day"] .main .item_entry_name a:any-link { color: #000; }
+html[data-theme] .main .item_entry_destination:any-link { color: var(--quiet); }
+html[data-theme] .main .item_entry_destination:is(:hover,:focus-visible) { color: var(--ink); }
+html[data-theme="day"] .item_entry_overview_holder { border-color: rgba(102,77,94,.14); }
+html[data-theme="night"] .item_entry_overview_holder { border-color: rgba(167,198,232,.15); }
+
+html[data-theme="night"] #header_section_1:has(.parent_button_holder),
+html[data-theme="night"] #header_section_1_content:has(.parent_button_holder) {
+    background: #292a2d; border-color: #404145;
+}
+html[data-theme="night"] #browse_controls_holder.detail_menu #browse_return {
+    color: #e5f1ff; border-color: #619adb; background: #164e8c;
+}
+html[data-theme="night"] #browse_controls_holder.detail_menu #browse_return:hover { background: #2365a9; }
+@media (orientation: portrait) {
+    .landing_page .theme_toggle { width: 100%; min-height: 44px; }
+}

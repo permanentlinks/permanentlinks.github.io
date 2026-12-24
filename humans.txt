@@ -1,0 +1,10 @@
+/* TEAM */
+Owner: Permanent Links
+Site: https://permanentlinks.github.io
+
+/* THANKS */
+Website generator: Ritchey SWG
+
+/* SITE */
+Last update: 2026/12/24
+Standards: HTML5, CSS3, Javascript

@@ -1,0 +1,107 @@
+/* Description: Independent landing design adapted from Ritchey RML To HTML v1. */
+* { box-sizing: border-box; }
+.landing_page { margin: 0; font: 1rem/1.5 sans-serif; --text: var(--ink); --border: var(--line); }
+.landing_page .content_holder { width: 90%; margin: 0 auto; }
+.landing_page .landing_publish_button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+html[data-theme] .landing_page .landing_overlay h1 { color: var(--landing-title); }
+html[data-theme] .landing_page .landing_overlay .landing_publish_button:any-link { color: var(--landing-button-text); }
+
+.landing_page {
+    --landing-overlay-start: rgba(248, 248, 248, 0.82);
+    --landing-overlay-middle: rgba(248, 248, 248, 0.52);
+    --landing-overlay-end: rgba(248, 248, 248, 0.05);
+    --landing-title: #202020;
+    --landing-title-shadow: rgba(255, 255, 255, 0.42);
+    --landing-button-background: rgba(255, 255, 255, 0.72);
+    --landing-button-background-hover: rgba(255, 255, 255, 0.90);
+    --landing-button-border: rgba(35, 35, 35, 0.82);
+    --landing-button-text: #202020;
+}
+html[data-theme="night"] .landing_page {
+    --landing-overlay-start: rgba(0, 7, 20, 0.86);
+    --landing-overlay-middle: rgba(0, 7, 20, 0.58);
+    --landing-overlay-end: rgba(0, 7, 20, 0.08);
+    --landing-title: #ffffff;
+    --landing-title-shadow: rgba(0, 0, 0, 0.70);
+    --landing-button-background: rgba(14, 17, 22, 0.68);
+    --landing-button-background-hover: rgba(24, 29, 37, 0.90);
+    --landing-button-border: rgba(235, 241, 248, 0.86);
+    --landing-button-text: #f5f7fa;
+}
+.landing_page .theme_header { position: relative; z-index: 2; }
+.landing_hero_section { min-height: 0; padding: 0; }
+.landing_hero_section .content_section_content { width: 100%; }
+.landing_hero_holder { position: relative; width: 100%; max-width: 100%; margin: 0; min-height: 0; overflow: hidden; }
+.landing_picture, .landing_image { display: block; width: 100%; height: auto; }
+.landing_overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 5%;
+    text-align: left;
+    background: linear-gradient(
+        90deg,
+        var(--landing-overlay-start) 0%,
+        var(--landing-overlay-middle) 42%,
+        var(--landing-overlay-end) 100%
+    );
+}
+.landing_overlay h1 {
+    max-width: min(72%, 54rem);
+    margin: 0;
+    color: var(--landing-title);
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -0.08rem;
+    line-height: 1.05;
+    text-shadow: 0 1px 5px var(--landing-title-shadow);
+}
+.landing_publish_button {
+    min-width: 11rem;
+    min-height: 3rem;
+    padding: 0.65rem 1.6rem;
+    border: 2px solid var(--landing-button-border);
+    border-radius: 999px;
+    background: var(--landing-button-background);
+    color: var(--landing-button-text);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.01rem;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.landing_publish_button:visited,
+.landing_publish_button:active {
+    color: var(--landing-button-text);
+}
+.landing_publish_button:hover,
+.landing_publish_button:focus-visible {
+    border-color: var(--landing-button-border);
+    background: var(--landing-button-background-hover);
+    color: var(--landing-button-text);
+}
+.landing_faq_section { min-height: 0; padding: 25px 0 35px; }
+.landing_faq_section .content_holder { min-height: 0; }
+.landing_faq_section .content_holder > h2:first-child { text-align: center; }
+.landing_faq_wrapper { width: 100%; overflow-x: auto; }
+.landing_faq_table { width: 100%; border-collapse: collapse; }
+.landing_faq_table th, .landing_faq_table td { padding: 1rem 0.9rem; border: 0; text-align: left; vertical-align: top; }
+.landing_faq_table th { width: 28%; color: var(--text); font-weight: 600; }
+.landing_faq_table tr + tr { border-top: 1px solid var(--border); }
+@media only screen and (orientation: portrait) {
+    .landing_overlay {
+        padding: 8%;
+        background: linear-gradient(
+            90deg,
+            var(--landing-overlay-start) 0%,
+            var(--landing-overlay-middle) 55%,
+            var(--landing-overlay-end) 100%
+        );
+    }
+    .landing_overlay h1 { max-width: 82%; }
+    .landing_faq_table th { width: 34%; }
+}

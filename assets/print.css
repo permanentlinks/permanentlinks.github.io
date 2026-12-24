@@ -1,0 +1,4 @@
+/* Description: Print the visible content without controls or navigation. */
+.header_section, .footer_section, #browse_controls_holder, #search_controls_holder, #prev_next_controls_holder { display: none !important; }
+.item_entry_holder { break-inside: avoid; }
+.page_break { break-after: page; }

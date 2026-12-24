@@ -1,0 +1,90 @@
+/* Description: Shared category buttons and detail-page Return link. */
+#browse_controls_holder { display: flex; flex-wrap: wrap; gap: .3rem; margin-block: .4rem 1rem; }
+.browse_control_button {
+	display: inline-block;
+}
+.browse_control_button_link {
+    box-sizing: border-box; text-align: center;
+	border-style: solid;
+	border-color: #eadae3;
+	border-width: 2px;
+    border-radius: .75rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 2px rgba(0,0,0,.08);
+	color: #d9c6d1;
+	font-size: 16px;
+	font-weight: bold;
+	padding: 10px;
+	padding-left: 20px;
+	padding-right: 20px;
+	display: inline-block;
+	margin-right: 5px;
+}
+.browse_control_button_link:link {
+	color: #d9c6d1;
+	border-color: #eadae3;
+	font-weight: bold;
+}
+.browse_control_button_link:visited {
+	color: #d9c6d1;
+	border-color: #eadae3;
+	font-weight: bold;
+}
+.browse_control_button_link:hover {
+	color: #d0b4c4;
+	border-color: #d0b4c4;
+	font-weight: bold;
+	background-color: #f4ebf0;
+}
+.browse_control_button_link:active {
+	color: #d9c6d1;
+	border-color: #eadae3;
+	font-weight: bold;
+}
+.browse_control_button_link_current:link {
+	color: #d0b4c4;
+	border-color: #d0b4c4;
+	font-weight: bold;
+	background-color: #f4ebf0;
+}
+.browse_control_button_link_current:visited {
+	color: #d0b4c4;
+	border-color: #d0b4c4;
+	font-weight: bold;
+	background-color: #f4ebf0;
+}
+.browse_control_button_link_current:hover {
+	color: #d0b4c4;
+	border-color: #d0b4c4;
+	font-weight: bold;
+	background-color: #f4ebf0;
+}
+.browse_control_button_link_current:active {
+	color: #d0b4c4;
+	border-color: #d0b4c4;
+	font-weight: bold;
+	background-color: #f4ebf0;
+}
+
+#browse_controls_holder.detail_menu { margin: 0 0 1.5rem; align-items: flex-start; row-gap: .45rem; }
+#browse_controls_holder.detail_menu a { margin: 0; }
+#browse_controls_holder.detail_menu .browse_control_button { margin-right: .3rem; }
+#browse_controls_holder.detail_menu #browse_return {
+    margin-left: auto; padding: 10px 20px; box-sizing: border-box; font-weight: bold;
+    border: 2px solid #326fb2; border-radius: .75rem; background: #d6ebff; color: #154f8a;
+}
+#browse_controls_holder.detail_menu #browse_return:is(:hover,:focus-visible) { background: #b8dbff; color: #0c3765; }
+@media(max-width: 540px) {
+    #browse_controls_holder.detail_menu a { padding-inline: .65rem; }
+}
+
+/* One full-width tap target per row on phones and portrait tablets. */
+@media (orientation: portrait) {
+    #browse_controls_holder { flex-direction: column; flex-wrap: nowrap; }
+    #browse_controls_holder .browse_control_button,
+    #browse_controls_holder.detail_menu .browse_control_button { width: 100%; margin: 0; }
+    #browse_controls_holder .browse_control_button_link,
+    #browse_controls_holder.detail_menu #browse_return {
+        box-sizing: border-box; width: 100%; margin: 0; min-height: 44px;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+}

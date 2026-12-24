@@ -1,0 +1,25 @@
+/* Description: post-pages presentation adapted from SWG v4. */
+.mu_image_content {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    vertical-align: middle;
+}
+.item_content p > .mu_image_block {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.mu_page_meta {
+	display: none;
+}
+.mu_h2_content {
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+.mu_label_text {
+	font-weight: bold;
+}
+.mu_label_end {
+	font-weight: bold;
+}
